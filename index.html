@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Trip — Turn Your Journey Into a Story</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════ -->
+  <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar">
+    <div class="container-fluid px-4 px-lg-5">
+
+      <!-- Logo -->
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <div class="logo-icon">
+          <i class="bi bi-compass"></i>
+        </div>
+        <span class="logo-text">Your Trip</span>
+      </a>
+
+      <!-- Toggler -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <i class="bi bi-list text-white fs-4"></i>
+      </button>
+
+      <!-- Menu -->
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#explore">Explore</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cara-kerja">Cara Kerja</a></li>
+          <li class="nav-item"><a class="nav-link" href="#featured">Featured</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tentang">Tentang</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3">
+          <a href="dashboard.html" class="nav-link nav-masuk">Masuk</a>
+          <a href="" class="btn btn-daftar">Daftar Gratis</a>
+        </div>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════ -->
+  <section class="hero-section" id="hero">
+
+    <!-- Background foto -->
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="container-fluid px-4 px-lg-5 h-100">
+      <div class="row h-100 align-items-center">
+
+        <!-- Kiri: Teks -->
+        <div class="col-lg-6 hero-left">
+          <div class="hero-badge mb-3">
+            <i class="bi bi-geo-alt-fill me-1"></i>
+            <span id="heroLocation">Bali, Indonesia</span>
+          </div>
+          <h1 class="hero-title" id="heroTitle">INDONESIA</h1>
+          <p class="hero-desc">
+            Simpan setiap momen perjalananmu dalam satu tempat yang indah. Buat portofolio trip-mu dan bagikan ke dunia.
+          </p>
+          <div class="d-flex gap-3 mt-4">
+            <a href="#" class="btn btn-hero-primary">
+              Mulai Perjalananmu <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+            <a href="#explore" class="btn btn-hero-secondary">
+              <i class="bi bi-compass me-2"></i> Explore
+            </a>
+          </div>
+
+          <!-- Slide indicator -->
+          <div class="hero-indicators mt-4" id="heroIndicators">
+            <span class="indicator active" data-index="0"></span>
+            <span class="indicator" data-index="1"></span>
+            <span class="indicator" data-index="2"></span>
+            <span class="indicator" data-index="3"></span>
+          </div>
+
+          <!-- Slide counter -->
+          <div class="hero-counter mt-2">
+            <span id="heroCount">01</span>
+            <span class="hero-counter-divider"></span>
+            <span>04</span>
+          </div>
+        </div>
+
+        <!-- Kanan: Card destinasi -->
+        <div class="col-lg-6 d-none d-lg-flex justify-content-end align-items-center">
+          <div class="hero-cards">
+
+            <div class="dest-card dest-card-main">
+              <div class="dest-card-bookmark"><i class="bi bi-bookmark-fill"></i></div>
+              <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=400&q=80" alt="Buddha Temple Thailand" id="heroCard1Img" />
+              <div class="dest-card-body">
+                <div class="dest-card-dots">
+                  <span class="cdot active"></span><span class="cdot"></span><span class="cdot"></span>
+                </div>
+                <h6 id="heroCard1Title">Buddha Temple, Thailand</h6>
+                <p><i class="bi bi-geo-alt"></i> <span id="heroCard1Loc">Chiang Mai</span></p>
+              </div>
+            </div>
+
+            <div class="dest-card dest-card-side">
+              <div class="dest-card-bookmark"><i class="bi bi-bookmark-fill"></i></div>
+              <img src="https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?w=300&q=80" alt="Broken Beach Bali" id="heroCard2Img" />
+              <div class="dest-card-body">
+                <div class="dest-card-dots">
+                  <span class="cdot active"></span><span class="cdot"></span>
+                </div>
+                <h6 id="heroCard2Title">Broken Beach, Bali</h6>
+                <p><i class="bi bi-geo-alt"></i> <span id="heroCard2Loc">Nusa Penida</span></p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Slide nama di bawah -->
+    <div class="hero-bottom-label" id="heroNextLabel">Thailand</div>
+
+    <!-- Navigasi panah -->
+    <div class="hero-nav-arrows">
+      <button class="hero-arrow" id="heroPrev"><i class="bi bi-chevron-left"></i></button>
+      <button class="hero-arrow" id="heroNext"><i class="bi bi-chevron-right"></i></button>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       CARA KERJA
+  ═══════════════════════════════════════ -->
+  <section class="section-cara-kerja py-5" id="cara-kerja">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-badge">Cara Kerja</span>
+        <h2 class="section-title mt-2">3 Langkah Mudah</h2>
+        <p class="section-sub">Dari perjalanan ke kenangan abadi, semudah itu.</p>
+      </div>
+      <div class="row g-4 justify-content-center">
+
+        <div class="col-md-4">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <div class="step-icon"><i class="bi bi-person-plus-fill"></i></div>
+            <h5>Buat Akun</h5>
+            <p>Daftar gratis dalam hitungan detik. Tidak perlu kartu kredit.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <div class="step-icon"><i class="bi bi-images"></i></div>
+            <h5>Tambah Trip</h5>
+            <p>Upload foto, tulis cerita, dan tandai lokasi di peta interaktif.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <div class="step-icon"><i class="bi bi-share-fill"></i></div>
+            <h5>Bagikan ke Dunia</h5>
+            <p>Publikasikan trip-mu dan inspirasi traveler lain di seluruh dunia.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       FEATURED TRIPS
+  ═══════════════════════════════════════ -->
+  <section class="section-featured py-5" id="featured">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+          <span class="section-badge">Explore</span>
+          <h2 class="section-title mt-2 mb-0">Trip Terpopuler</h2>
+        </div>
+        <a href="#" class="btn-lihat-semua">Lihat Semua <i class="bi bi-arrow-right ms-1"></i></a>
+      </div>
+      <div class="row g-4">
+
+        <div class="col-md-4">
+          <div class="trip-card">
+            <div class="trip-card-img">
+              <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Swiss Alps" />
+              <span class="trip-category">Alam</span>
+            </div>
+            <div class="trip-card-body">
+              <h5>Swiss Alps Winter Trek</h5>
+              <p class="trip-loc"><i class="bi bi-geo-alt-fill"></i> Interlaken, Swiss</p>
+              <div class="trip-meta">
+                <div class="trip-author">
+                  <img src="https://i.pravatar.cc/32?img=1" alt="user" />
+                  <span>Aditya R.</span>
+                </div>
+                <div class="trip-stats">
+                  <span><i class="bi bi-heart-fill"></i> 248</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="trip-card">
+            <div class="trip-card-img">
+              <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80" alt="Tokyo" />
+              <span class="trip-category">Kota</span>
+            </div>
+            <div class="trip-card-body">
+              <h5>Tokyo City Escape</h5>
+              <p class="trip-loc"><i class="bi bi-geo-alt-fill"></i> Tokyo, Jepang</p>
+              <div class="trip-meta">
+                <div class="trip-author">
+                  <img src="https://i.pravatar.cc/32?img=5" alt="user" />
+                  <span>Sari W.</span>
+                </div>
+                <div class="trip-stats">
+                  <span><i class="bi bi-heart-fill"></i> 312</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="trip-card">
+            <div class="trip-card-img">
+              <img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=600&q=80" alt="Maldives" />
+              <span class="trip-category">Pantai</span>
+            </div>
+            <div class="trip-card-body">
+              <h5>Maldives Blue Horizon</h5>
+              <p class="trip-loc"><i class="bi bi-geo-alt-fill"></i> Malé, Maladewa</p>
+              <div class="trip-meta">
+                <div class="trip-author">
+                  <img src="https://i.pravatar.cc/32?img=9" alt="user" />
+                  <span>Rizky M.</span>
+                </div>
+                <div class="trip-stats">
+                  <span><i class="bi bi-heart-fill"></i> 189</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       CTA BANNER
+  ═══════════════════════════════════════ -->
+  <section class="section-cta py-5">
+    <div class="container">
+      <div class="cta-box text-center">
+        <h2>Siap mendokumentasikan perjalananmu?</h2>
+        <p>Bergabung bersama ribuan traveler yang sudah membuat kenangan abadi di Your Trip.</p>
+        <a href="#" class="btn btn-cta-main mt-3">
+          Daftar Gratis Sekarang <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+  <footer class="site-footer py-4">
+    <div class="container-fluid px-4 px-lg-5">
+      <div class="row align-items-center">
+
+        <div class="col-md-3 mb-3 mb-md-0">
+          <div class="d-flex align-items-center gap-2">
+            <div class="logo-icon logo-icon-sm"><i class="bi bi-compass"></i></div>
+            <span class="logo-text">Your Trip</span>
+          </div>
+          <p class="footer-tagline mt-2">Turn Your Journey Into a Story</p>
+        </div>
+
+        <div class="col-md-6 mb-3 mb-md-0">
+          <div class="d-flex gap-4 justify-content-center flex-wrap">
+            <a href="#" class="footer-link">Explore</a>
+            <a href="#" class="footer-link">Cara Kerja</a>
+            <a href="#" class="footer-link">Tentang</a>
+            <a href="#" class="footer-link">Kontak</a>
+            <a href="#" class="footer-link">Kebijakan Privasi</a>
+          </div>
+        </div>
+
+        <div class="col-md-3 d-flex justify-content-md-end gap-3">
+          <a href="#" class="footer-social"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="footer-social"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="footer-social"><i class="bi bi-tiktok"></i></a>
+        </div>
+
+      </div>
+      <hr class="footer-divider mt-3 mb-3" />
+      <p class="footer-copy text-center mb-0">© 2025 Your Trip. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+</body>
+</html>

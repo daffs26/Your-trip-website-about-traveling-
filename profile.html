@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil — Rizky Mahendra · Your Trip</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="profile.css" />
+</head>
+<body>
+
+  <!-- ═══════════════ TOP NAV ═══════════════ -->
+  <header class="profile-topnav">
+    <div class="container-fluid px-4">
+      <div class="d-flex align-items-center justify-content-between">
+        <a href="dashboard.html" class="back-btn">
+          <i class="bi bi-arrow-left me-2"></i> Dashboard
+        </a>
+        <a href="index.html" class="topnav-logo">
+          <div class="logo-icon"><i class="bi bi-compass"></i></div>
+          <span>Your Trip</span>
+        </a>
+        <div class="d-flex gap-2">
+          <button class="topnav-icon-btn" title="Bagikan Profil" id="shareBtn">
+            <i class="bi bi-share-fill"></i>
+          </button>
+          <a href="dashboard.html" class="topnav-icon-btn" title="Pengaturan">
+            <i class="bi bi-gear-fill"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════ COVER PHOTO ═══════════════ -->
+  <div class="cover-section">
+    <div class="cover-photo" id="coverPhoto">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80" alt="cover" id="coverImg" />
+      <div class="cover-overlay"></div>
+      <button class="cover-edit-btn" id="coverEditBtn">
+        <i class="bi bi-camera-fill me-1"></i> Ubah Cover
+      </button>
+    </div>
+
+    <!-- Profile Identity -->
+    <div class="container-fluid px-4">
+      <div class="profile-identity">
+
+        <div class="profile-avatar-wrap">
+          <img src="https://i.pravatar.cc/120?img=12" alt="avatar" class="profile-avatar" id="profileAvatar" />
+          <button class="avatar-edit-btn" title="Ubah Foto">
+            <i class="bi bi-camera-fill"></i>
+          </button>
+        </div>
+
+        <div class="profile-info">
+          <div class="d-flex align-items-center gap-3 flex-wrap">
+            <h1 class="profile-name">Rizky Mahendra</h1>
+            <span class="profile-badge">
+              <i class="bi bi-patch-check-fill"></i> Traveler
+            </span>
+          </div>
+          <p class="profile-username">@rizkym · Jakarta, Indonesia</p>
+          <p class="profile-bio">
+            Pecinta alam & kota 🌍 | Mendokumentasikan setiap langkah perjalanan | 8 negara, 24 kota
+          </p>
+          <div class="profile-tags">
+            <span class="profile-tag"><i class="bi bi-water"></i> Pantai</span>
+            <span class="profile-tag"><i class="bi bi-building"></i> Kota</span>
+            <span class="profile-tag"><i class="bi bi-tree-fill"></i> Alam</span>
+            <span class="profile-tag"><i class="bi bi-egg-fried"></i> Kuliner</span>
+          </div>
+        </div>
+
+        <div class="profile-actions ms-auto">
+          <button class="btn-edit-profile" id="btnEditProfile">
+            <i class="bi bi-pencil-fill me-2"></i> Edit Profil
+          </button>
+          <button class="btn-share-profile">
+            <i class="bi bi-box-arrow-up-right"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ STATS BAR ═══════════════ -->
+  <div class="stats-bar">
+    <div class="container-fluid px-4">
+      <div class="stats-bar-inner">
+        <div class="stat-pill">
+          <strong>12</strong><span>Trip</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-pill">
+          <strong>8</strong><span>Negara</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-pill">
+          <strong>24</strong><span>Kota</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-pill">
+          <strong>1.2K</strong><span>Likes</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-pill">
+          <strong>348</strong><span>Foto</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-pill clickable" id="followersBtn">
+          <strong>214</strong><span>Pengikut</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-pill clickable" id="followingBtn">
+          <strong>89</strong><span>Mengikuti</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+  <div class="container-fluid px-4 py-4">
+    <div class="row g-4">
+
+      <!-- LEFT: Tabs + Content -->
+      <div class="col-lg-8">
+
+        <!-- Tabs -->
+        <div class="profile-tabs mb-4">
+          <button class="profile-tab active" data-tab="trips">
+            <i class="bi bi-map-fill"></i> Trip
+          </button>
+          <button class="profile-tab" data-tab="about">
+            <i class="bi bi-person-fill"></i> Tentang
+          </button>
+          <button class="profile-tab" data-tab="following">
+            <i class="bi bi-people-fill"></i> Mengikuti
+          </button>
+        </div>
+
+        <!-- Tab: Trips -->
+        <div class="tab-pane active" id="tab-trips">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <div class="filter-tabs">
+              <button class="filter-tab active">Semua</button>
+              <button class="filter-tab">Publik</button>
+              <button class="filter-tab">Privat</button>
+            </div>
+            <a href="dashboard.html" class="btn-new-trip-sm">
+              <i class="bi bi-plus-lg me-1"></i> Trip Baru
+            </a>
+          </div>
+          <div class="row g-3">
+
+            <div class="col-sm-6">
+              <div class="trip-card">
+                <div class="trip-card-img">
+                  <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=500&q=80" alt="Bali" />
+                  <span class="trip-cat">Pantai</span>
+                  <div class="trip-card-overlay">
+                    <button class="trip-overlay-btn"><i class="bi bi-pencil-fill"></i></button>
+                    <button class="trip-overlay-btn"><i class="bi bi-trash-fill"></i></button>
+                  </div>
+                </div>
+                <div class="trip-card-body">
+                  <h6>Bali Weekend Escape</h6>
+                  <p class="trip-loc"><i class="bi bi-geo-alt-fill"></i> Bali, Indonesia</p>
+                  <div class="trip-foot">
+                    <span><i class="bi bi-calendar3"></i> 12 Jan 2025</span>
+                    <span><i class="bi bi-heart-fill"></i> 84</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6">
+              <div class="trip-card">
+                <div class="trip-card-img">
+                  <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=500&q=80" alt="Tokyo" />
+                  <span class="trip-cat">Kota</span>
+                  <div class="trip-card-overlay">
+                    <button class="trip-overlay-btn"><i class="bi bi-pencil-fill"></i></button>
+                    <button class="trip-overlay-btn"><i class="bi bi-trash-fill"></i></button>
+                  </div>
+                </div>
+                <div class="trip-card-body">
+                  <h6>Tokyo City Escape</h6>
+                  <p class="trip-loc"><i class="bi bi-geo-alt-fill"></i> Tokyo, Jepang</p>
+                  <div class="trip-foot">
+                    <span><i class="bi bi-calendar3"></i> 5 Des 2024</span>
+                    <span><i class="bi bi-heart-fill"></i> 126</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6">
+              <div class="trip-card">
+                <div class="trip-card-img">
+                  <img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=500&q=80" alt="Maldives" />
+                  <span class="trip-cat">Pantai</span>
+                  <div class="trip-card-overlay">
+                    <button class="trip-overlay-btn"><i class="bi bi-pencil-fill"></i></button>
+                    <button class="trip-overlay-btn"><i class="bi bi-trash-fill"></i></button>
+                  </div>
+                </div>
+                <div class="trip-card-body">
+                  <h6>Maldives Blue Horizon</h6>
+                  <p class="trip-loc"><i class="bi bi-geo-alt-fill"></i> Malé, Maladewa</p>
+                  <div class="trip-foot">
+                    <span><i class="bi bi-calendar3"></i> 3 Agt 2024</span>
+                    <span><i class="bi bi-heart-fill"></i> 203</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6">
+              <div class="trip-card trip-card-new" id="cardNewTrip">
+                <div class="trip-card-new-inner">
+                  <div class="new-trip-icon"><i class="bi bi-plus-lg"></i></div>
+                  <p>Tambah Trip Baru</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Tab: About -->
+        <div class="tab-pane" id="tab-about">
+          <div class="about-card">
+            <h5><i class="bi bi-person-fill me-2"></i>Tentang Saya</h5>
+            <p>Halo! Saya Rizky, seorang traveler yang percaya bahwa setiap perjalanan punya cerita yang layak untuk dibagikan. Sejak 2019, saya telah mengunjungi 8 negara dan mendokumentasikan setiap momen berharga.</p>
+            <p>Favorit saya adalah destinasi alam dan pantai, tapi sesekali menikmati keramaian kota juga tidak kalah seru.</p>
+          </div>
+          <div class="about-card mt-3">
+            <h5><i class="bi bi-info-circle-fill me-2"></i>Informasi</h5>
+            <div class="about-info-list">
+              <div class="about-info-item">
+                <i class="bi bi-geo-alt-fill"></i>
+                <span>Jakarta, Indonesia</span>
+              </div>
+              <div class="about-info-item">
+                <i class="bi bi-calendar3"></i>
+                <span>Bergabung sejak Januari 2023</span>
+              </div>
+              <div class="about-info-item">
+                <i class="bi bi-globe2"></i>
+                <span>rizkymahendra.yourtrip.id</span>
+              </div>
+              <div class="about-info-item">
+                <i class="bi bi-instagram"></i>
+                <span>@rizkym_travel</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Following -->
+        <div class="tab-pane" id="tab-following">
+          <div class="following-grid">
+            <div class="following-card">
+              <img src="https://i.pravatar.cc/60?img=1" alt="user" />
+              <strong>Aditya R.</strong>
+              <span>12 trip</span>
+              <button class="btn-unfollow">Mengikuti</button>
+            </div>
+            <div class="following-card">
+              <img src="https://i.pravatar.cc/60?img=5" alt="user" />
+              <strong>Sari W.</strong>
+              <span>8 trip</span>
+              <button class="btn-unfollow">Mengikuti</button>
+            </div>
+            <div class="following-card">
+              <img src="https://i.pravatar.cc/60?img=9" alt="user" />
+              <strong>Maya K.</strong>
+              <span>15 trip</span>
+              <button class="btn-unfollow">Mengikuti</button>
+            </div>
+            <div class="following-card">
+              <img src="https://i.pravatar.cc/60?img=3" alt="user" />
+              <strong>Budi S.</strong>
+              <span>6 trip</span>
+              <button class="btn-unfollow">Mengikuti</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: Sidebar Info -->
+      <div class="col-lg-4">
+
+        <!-- Tema Profil -->
+        <div class="side-card mb-4">
+          <h5 class="side-card-title"><i class="bi bi-palette-fill me-2"></i>Tema Profil</h5>
+          <p class="side-card-sub">Pilih warna aksen profilmu</p>
+          <div class="theme-colors mb-3">
+            <button class="theme-color active" style="background:#E94560" data-color="#E94560"></button>
+            <button class="theme-color" style="background:#3B82F6" data-color="#3B82F6"></button>
+            <button class="theme-color" style="background:#10B981" data-color="#10B981"></button>
+            <button class="theme-color" style="background:#F59E0B" data-color="#F59E0B"></button>
+            <button class="theme-color" style="background:#8B5CF6" data-color="#8B5CF6"></button>
+            <button class="theme-color" style="background:#EC4899" data-color="#EC4899"></button>
+          </div>
+          <p class="side-card-sub">Warna aktif:</p>
+          <div class="theme-preview" id="themePreview">
+            <div class="theme-preview-bar" id="themePreviewBar"></div>
+            <span id="themePreviewLabel">#E94560</span>
+          </div>
+        </div>
+
+        <!-- Peta Dunia Mini -->
+        <div class="side-card mb-4">
+          <h5 class="side-card-title"><i class="bi bi-globe2 me-2"></i>Peta Perjalanan</h5>
+          <div class="map-placeholder">
+            <div class="map-bg">
+              <div class="map-pin" style="top:42%;left:74%;" title="Indonesia"><i class="bi bi-geo-alt-fill"></i></div>
+              <div class="map-pin" style="top:30%;left:80%;" title="Jepang"><i class="bi bi-geo-alt-fill"></i></div>
+              <div class="map-pin" style="top:36%;left:50%;" title="Swiss"><i class="bi bi-geo-alt-fill"></i></div>
+              <div class="map-pin" style="top:46%;left:68%;" title="Maladewa"><i class="bi bi-geo-alt-fill"></i></div>
+              <div class="map-pin" style="top:35%;left:46%;" title="Prancis"><i class="bi bi-geo-alt-fill"></i></div>
+            </div>
+            <p class="map-label">5 negara ditandai</p>
+          </div>
+        </div>
+
+        <!-- Trip Terpopuler -->
+        <div class="side-card">
+          <h5 class="side-card-title"><i class="bi bi-fire me-2"></i>Trip Terpopuler</h5>
+          <div class="popular-list">
+            <div class="popular-item">
+              <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=80&q=80" alt="Tokyo" />
+              <div>
+                <strong>Tokyo City Escape</strong>
+                <span><i class="bi bi-heart-fill"></i> 126 · <i class="bi bi-geo-alt-fill"></i> Jepang</span>
+              </div>
+            </div>
+            <div class="popular-item">
+              <img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=80&q=80" alt="Maldives" />
+              <div>
+                <strong>Maldives Blue Horizon</strong>
+                <span><i class="bi bi-heart-fill"></i> 203 · <i class="bi bi-geo-alt-fill"></i> Maladewa</span>
+              </div>
+            </div>
+            <div class="popular-item">
+              <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=80&q=80" alt="Bali" />
+              <div>
+                <strong>Bali Weekend Escape</strong>
+                <span><i class="bi bi-heart-fill"></i> 84 · <i class="bi bi-geo-alt-fill"></i> Indonesia</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ MODAL EDIT PROFIL ═══════════════ -->
+  <div class="modal-overlay" id="editModalOverlay">
+    <div class="edit-modal">
+      <div class="edit-modal-header">
+        <h5>Edit Profil</h5>
+        <button class="modal-close" id="editModalClose"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div class="edit-modal-body">
+        <div class="edit-avatar-section">
+          <img src="https://i.pravatar.cc/80?img=12" alt="avatar" class="edit-avatar-preview" />
+          <button class="btn-change-photo">Ubah Foto</button>
+        </div>
+        <div class="mb-3">
+          <label class="form-label-custom">Nama Lengkap</label>
+          <input type="text" class="input-custom" value="Rizky Mahendra" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label-custom">Username</label>
+          <input type="text" class="input-custom" value="@rizkym" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label-custom">Bio</label>
+          <textarea class="input-custom" rows="3">Pecinta alam & kota 🌍 | Mendokumentasikan setiap langkah perjalanan | 8 negara, 24 kota</textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label-custom">Lokasi</label>
+          <input type="text" class="input-custom" value="Jakarta, Indonesia" />
+        </div>
+        <div class="mb-4">
+          <label class="form-label-custom">Instagram</label>
+          <input type="text" class="input-custom" value="@rizkym_travel" />
+        </div>
+        <button class="btn-modal-submit">Simpan Perubahan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="profile.js"></script>
+</body>
+</html>
